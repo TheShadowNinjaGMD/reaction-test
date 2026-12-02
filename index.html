@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Reaction Test</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5.5' fill='%230a84ff'/%3E%3Cg transform='translate(4.8 4.8) scale(.6)'%3E%3Cpath fill='white' d='M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2f2f7; --glass: rgba(255,255,255,.7); --line: rgba(60,60,67,.16);
+    --text: #1c1c1e; --dim: #6e6e73;
+    --blue: #0a84ff; --green: #30d158; --red: #ff453a; --orange: #ff9f0a;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --glass: rgba(28,28,30,.7); --line: rgba(84,84,88,.5); --text: #f5f5f7; --dim: #98989f; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100dvh; display: grid; place-items: center; overflow: hidden;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: var(--bg); color: var(--text); font-family: var(--font);
+  }
+  svg.i { width: 1em; height: 1em; fill: currentColor; flex: none; }
+
+  .wrap { width: min(100%, 620px); display: grid; gap: 14px; }
+  .vessel {
+    width: 100%; height: clamp(280px, 55dvh, 420px); border-radius: 32px;
+    background: var(--glass); border: .5px solid var(--line);
+    -webkit-backdrop-filter: saturate(180%) blur(40px); backdrop-filter: saturate(180%) blur(40px);
+    display: grid; place-content: center; justify-items: center; text-align: center; padding: 24px;
+    cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    transition: background .15s ease, transform .15s ease, border-color .15s ease;
+  }
+  .vessel:active { transform: scale(.985); }
+  .vessel:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 50%, transparent); outline-offset: 3px; }
+  .vessel.waiting { background: color-mix(in srgb, var(--red) 22%, var(--glass)); border-color: var(--red); }
+  .vessel.go { background: color-mix(in srgb, var(--green) 34%, var(--glass)); border-color: var(--green); }
+  .vessel.early { background: color-mix(in srgb, var(--orange) 22%, var(--glass)); border-color: var(--orange); }
+
+  .icon { font-size: 76px; margin-bottom: 8px; }
+  .title { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; letter-spacing: -.02em; margin: 0; }
+  .hint { font-size: .9rem; color: var(--dim); margin: 8px 0 0; }
+  .score { font-size: clamp(4.5rem, 18vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -.04em;
+           font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .score small { font-size: 1.4rem; font-weight: 600; color: var(--dim); letter-spacing: 0; margin-left: 4px; }
+  .grade { font-weight: 600; margin-top: 4px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: var(--glass); border: .5px solid var(--line); border-radius: 18px; padding: 12px 8px; text-align: center;
+          -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+  .stat span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  .stat b { font-size: 1.3rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></symbol>
+  <symbol id="i-wait" viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <main class="vessel" id="area" role="button" tabindex="0" aria-live="polite">
+    <div id="ui"></div>
+  </main>
+  <section class="stats" aria-label="Statistics">
+    <div class="stat"><span>Last</span><b id="s-last">–</b></div>
+    <div class="stat"><span>Best</span><b id="s-best">–</b></div>
+    <div class="stat"><span>Average</span><b id="s-avg">–</b></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const area = document.getElementById('area');
+  const ui = document.getElementById('ui');
+  const sLast = document.getElementById('s-last'), sBest = document.getElementById('s-best'), sAvg = document.getElementById('s-avg');
+  const icon = (id, color) => `<svg class="i icon" style="color:${color}"><use href="#i-${id}"/></svg>`;
+
+  let state = 'IDLE', startTime = 0, timeoutId = 0, times = [];
+  try { times = JSON.parse(localStorage.getItem('rt-times') || '[]').slice(-20); } catch {}
+
+  // Audio is created lazily, after the first user gesture
+  let audioCtx;
+  const sfx = (freq, type, dur, vol) => {
+    try {
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(freq / 4, 20), t + dur);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(audioCtx.destination); o.start(); o.stop(t + dur);
+    } catch {}
+  };
+
+  const set = (cls, glow, html) => {
+    area.className = 'vessel ' + cls;
+    ui.innerHTML = html;
+  };
+  const gradeFor = ms => ms < 200 ? 'Lightning ⚡' : ms < 250 ? 'Excellent' : ms < 320 ? 'Good' : ms < 450 ? 'Average' : 'Keep practising';
+
+  const renderStats = () => {
+    if (!times.length) return;
+    sLast.textContent = times[times.length - 1] + ' ms';
+    sBest.textContent = Math.min(...times) + ' ms';
+    sAvg.textContent = Math.round(times.reduce((a, b) => a + b, 0) / times.length) + ' ms';
+  };
+
+  const idle = () => {
+    state = 'IDLE';
+    set('', 'var(--blue)', `${icon('speed', 'var(--blue)')}<p class="title">Reaction test</p>
+      <p class="hint">Tap or press Space to start</p>`);
+  };
+
+  const begin = () => {
+    state = 'WAITING';
+    set('waiting', 'var(--red)', `${icon('wait', 'var(--red)')}<p class="title">Wait for green…</p>
+      <p class="hint">Don’t click yet</p>`);
+    timeoutId = setTimeout(() => {
+      state = 'GO';
+      set('go', 'var(--green)', `${icon('bolt', 'var(--green)')}<p class="title">Click now!</p>`);
+      sfx(800, 'sine', 0.1, 0.2);
+      startTime = performance.now();
+    }, 2000 + Math.random() * 3000);
+  };
+
+  const input = () => {
+    if (state === 'IDLE') { sfx(400, 'square', 0.05, 0.08); begin(); }
+    else if (state === 'RESULT' || state === 'EARLY') { sfx(400, 'square', 0.05, 0.08); begin(); }
+    else if (state === 'WAITING') {
+      clearTimeout(timeoutId); state = 'EARLY';
+      sfx(150, 'sawtooth', 0.3, 0.08);
+      set('early', 'var(--orange)', `${icon('error', 'var(--orange)')}<p class="title">Too early</p>
+        <p class="hint">Wait for green · tap to try again</p>`);
+    } else if (state === 'GO') {
+      const ms = Math.round(performance.now() - startTime);
+      state = 'RESULT';
+      times.push(ms); times = times.slice(-20);
+      try { localStorage.setItem('rt-times', JSON.stringify(times)); } catch {}
+      sfx(600, 'sine', 0.1, 0.1);
+      set('', 'var(--blue)', `<p class="hint" style="margin:0">Reaction time</p>
+        <p class="score">${ms}<small>ms</small></p>
+        <p class="grade">${gradeFor(ms)}</p>
+        <p class="hint"><svg class="i" style="vertical-align:-2px"><use href="#i-refresh"/></svg> Tap or press Space to retry</p>`);
+      renderStats();
+    }
+  };
+
+  area.addEventListener('pointerdown', e => { e.preventDefault(); input(); });
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!e.repeat) input(); }
+  });
+
+  idle(); renderStats();
+})();
+</script>
+</body>
+</html>
