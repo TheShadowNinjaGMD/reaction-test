@@ -6,11 +6,7 @@
 [![Stars](https://img.shields.io/github/stars/TheShadowNinjaGMD/reaction-test?style=flat)](https://github.com/TheShadowNinjaGMD/reaction-test/stargazers)
 <!-- badges:end -->
 
-> A simple reaction tester in html.
-
-## Overview
-
-A simple reaction tester in html.
+> A simple reaction time tester in HTML.
 
 ## Getting started
 
