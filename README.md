@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Top language](https://img.shields.io/github/languages/top/TheShadowNinjaGMD/reaction-test)
 [![Stars](https://img.shields.io/github/stars/TheShadowNinjaGMD/reaction-test?style=flat)](https://github.com/TheShadowNinjaGMD/reaction-test/stargazers)
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://theshadowninjagmd.github.io/reaction-test/)
 <!-- badges:end -->
 
 > A simple reaction time tester in HTML.
